@@ -1,0 +1,51 @@
+import random
+en_cours = True
+mots = ["voiture", "pigeon","table"]
+def jouer(en_cours):
+    lettres = []
+
+    vie = 5
+    mot_a_trouve = random.choice(mots)
+    while en_cours:
+        affichage=""
+        
+        
+        lettre_joueur=input("Choisis un lettre : ")
+        
+        lettres.append(lettre_joueur)
+        if lettre_joueur not in mot_a_trouve:
+            vie -= 1
+        for lettre in mot_a_trouvé:
+            
+            if lettre in lettres:
+                affichage += lettre
+                
+            else:
+                affichage += "_"
+        
+            
+
+
+        if vie == 0:
+            print("Tu as perdu")
+            x = input("Veux tu Jouer (O/N) : ")
+            if x =="O" :
+                jouer(en_cours)
+            else:
+                break
+        if "_" not in affichage  :
+            print("Tu as gagné")
+            x = input("Veux tu Jouer (O/N) : ")
+            if x =="O" :
+                jouer(en_cours)
+            else:
+                en_cours = False
+                break
+            
+        print(affichage)
+        print(f"Tu as {vie} vies")
+        
+    
+x = input("Veux tu Jouer (O/N) : ")
+if x =="O" :
+    jouer(en_cours)
